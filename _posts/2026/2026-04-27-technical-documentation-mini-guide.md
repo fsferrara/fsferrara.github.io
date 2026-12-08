@@ -28,6 +28,8 @@ Good documentation does more than answer questions:
 
 Think of a document as a script for a human. Code succeeds when instructions are clear, correctly placed, and consistently named. Documentation works the same way.
 
+<!-- truncate -->
+
 Writing also exposes weak understanding. If you cannot explain a system simply and accurately, you probably do not understand it well enough yet.
 
 ## Write for the actual reader

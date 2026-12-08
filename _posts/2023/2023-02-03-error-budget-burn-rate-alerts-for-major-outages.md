@@ -34,14 +34,14 @@ The error budget is the amount of not “good events” derived from an SLO’s 
 
 Google introduced the concept of **burn rate** which is a number which represents how fast, relative to the SLO, the service consumes the error budget. It is defined as:
 
-![burn rate](./01-burn-rate.png)
+![burn rate](/assets/img/posts/2023/error-budget-formulas/01-burn-rate.png)
 
 By definition, a burn rate of 1 means that the service is consuming the error budget at a rate that leaves you with exactly 0 budget at the end of the budget window.  
 A burn rate of 2 means that the service is consuming the error budget twice as fast as a burn rate of 1.
 
 The burn rate can’t be an infinite number. Considering we’re experiencing a complete service outage, then our error rate is 100%. So, the _maximum burn rate_ is:
 
-![maximum burn rate](02-maximum-burn-rate.png)
+![maximum burn rate](/assets/img/posts/2023/error-budget-formulas/02-maximum-burn-rate.png)
 
 In our example the maximum burn rate is 100% divided by 5%, hence:
 
@@ -55,7 +55,7 @@ Let’s reason in hours and see if we can make it clearer. The key concept here 
 
 An error budget of 5% over a budget window of 720h tells us that we are allowed to have a complete outage of 36h without violating the SLO target. This is the **Window Budget**:
 
-![window budget](03-window-budget.png)
+![window budget](/assets/img/posts/2023/error-budget-formulas/03-window-budget.png)
 
 Returning to the initial question… how fast can we burn the error budget? The answer is 36 hours.
 
@@ -63,11 +63,11 @@ Returning to the initial question… how fast can we burn the error budget? The 
 
 This question is more interesting and allows us to set alerts. Instead of considering the entire budget window of 720 hours, let’s focus on a restricted alert window of 1 hour. In case of a complete outage, the maximum amount of **budget consumed** is:
 
-![budget consumed](04-budget-consumed.png)
+![budget consumed](/assets/img/posts/2023/error-budget-formulas/04-budget-consumed.png)
 
 In our case:
 
-![budget consumed - example](05-budget-consumed-example-1.png)
+![budget consumed - example](/assets/img/posts/2023/error-budget-formulas/05-budget-consumed-example-1.png)
 
 Careful here! The _maximum budget consumed_ is 2.77% of the entire error budget. So, in one hour we can consume 2.77% of 5%. Always considering a complete outage.
 
@@ -75,11 +75,11 @@ Careful here! The _maximum budget consumed_ is 2.77% of the entire error budget.
 
 Having an alert on the burn rate, means we want to be alerted if our budget is consuming fast over a restricted time period (i.e., the alert window). Monitoring tools allow us to set such kinds of alerts and we should only define how long should be the alert window and what is the burn rate threshold. Like before we’ll suppose 1-hour alert window and the burn is calculated as:
 
-![burn rate alert](06-burn-rate-alert.png)
+![burn rate alert](/assets/img/posts/2023/error-budget-formulas/06-burn-rate-alert.png)
 
 Let’s do the math:
 
-![burn rate alert - example](07-burn-rate-alert-example-1.png)
+![burn rate alert - example](/assets/img/posts/2023/error-budget-formulas/07-burn-rate-alert-example-1.png)
 
 This is exactly the value we got before for the maximum burn rate. In fact, we’re still considering a complete outage.
 
@@ -89,7 +89,7 @@ Alerting on a complete outage is very extreme and, in some cases, may lead to po
 
 If in case of a complete outage, we can burn 2.77% of the budget, then we should decrease it by 20% if 80% of the calls are failing. The resulting budget consumed in 1 hour is then ~2.22%. Let’s apply the burn rate formula again, and we’ll have:
 
-![burn rate alert - example 2](08-burn-rate-alert-example-2.png)
+![burn rate alert - example 2](/assets/img/posts/2023/error-budget-formulas/08-burn-rate-alert-example-2.png)
 
 Answer: having an alert with a burn rate of 16 will warn us in case we’ll experience a drop of 80% of the good events during the 1-hour period.
 
@@ -135,6 +135,6 @@ Other resources available:
 
 ## Appendix: Error Budget Formulas
 
-![error budget formulas](09-error-budget-formulas.png)
+![error budget formulas](/assets/img/posts/2023/error-budget-formulas/09-error-budget-formulas.png)
 
 Thank you!
