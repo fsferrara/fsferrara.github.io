@@ -22,5 +22,16 @@ The problem is that many open source tools are highly configurable but are not s
 
 My dotfiles collection changed radically over the years as the technologies evolved and my needs shifted. What once seemed like an essential tweak often became obsolete. I bet that, like me, there are countless others who have spent hours perfecting configurations that no longer serve a purpose.
 
+...this is not an AI generated post. I need more time to write it properly...
+
+In the meantime:
+
+- this is the [configuration release](https://github.com/fsferrara/machines/releases/tag/omarchy-4-inspired)
+- Omarchy [manual](https://omarchy.org/manual/)
+
+and this is the result:
+
+![Omarchy Quattro Inspired](/assets/img/posts/2026/stop-tinkering-your-dotfiles/omarchy-quattro-inspired.png)
+
 
 Thank you!
