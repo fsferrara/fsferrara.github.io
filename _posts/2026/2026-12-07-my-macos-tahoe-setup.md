@@ -18,11 +18,13 @@ I think you are supposing I am a macOS fan... but I am not! Linux is my favourit
 
 The experience was very frustrating at the beginning and I suspect the main issue was the entire Mission Control system. Typical questions: "Where is the window I opened a moment ago?", "Why does the order of the spaces keep changing?", "Do I really need those fancy animations?".
 
+<!-- truncate -->
+
 Then I spent a couple of days in macOS customization and I'd like to thank the other blogger who shared their configs. The result is a Windows/Linux-like desktop setup, that tries to leverage default macOS behaviour as much as possible. In the specific, I mean a setup that is fast, keyboard-centric and without distractions.
 
-Now, let's describe the setup in detail following a recipe-style format so I (and you) can re-execute the same recipe if I'll need it.
+![My Desktop](/assets/img/posts/2026/my-macos-tahoe-setup/my-desktop.png)
 
-<!-- truncate -->
+Now, let's describe the setup in detail following a recipe-style format so I (and you) can re-execute the same recipe if I'll need it.
 
 ## 1. Spaces
 
@@ -35,9 +37,11 @@ Personally, I use spaces more than full-screen apps. This setup works with full-
 
 The nice Mission Control thinks it knows which is the optimal space order for us. And keeps changing the order as you switch apps. Probably this is good for the average user... but we're power users, right? To disable this:
 
+```text
 - Open System Settings > Desktop & Dock
   - Scroll down to the Mission Control section
   - Uncheck "Automatically rearrange Spaces based on most recent use"
+```
 
 ### 1.3 Use a shortcut to change space
 
@@ -59,8 +63,10 @@ I find it useful to have a space indicator. [WhichSpace](https://github.com/gech
 Pretty pictures are nice. Using them as a desktop background is distracting and keeps you more time at your desk.
 macOS provides by default single-colour desktop pictures. In the system settings, go to:
 
+```text
 - System Settings > Wallpaper
   - select a single colour as desktop wallpaper (you can even use the "+" button to pick a custom colour)
+```
 
 Use them to stay focused when you work.
 An option would be to pick a different colour for each space. This may help you give meaning to the spaces.
@@ -78,13 +84,17 @@ But personally, I picked a lighter option which is [Rectangle](https://rectangle
 The fancy animations are cool, I know. But they are slow and distracting.
 We can live without them. In system settings, go to:
 
+```text
 - System Settings > Accessibility > Display
   - Check "Reduce transparency": it also looks better with a single-colour wallpaper
+```
 
 And for motion:
 
+```text
 - System Settings > Accessibility > Motion
   - Check "Reduce motion": the space switch animation is now quicker
+```
 
 ### 3.3 Switch between windows
 
@@ -94,6 +104,9 @@ I mean, you can do it... but it sucks. In detail, first, you have to select the 
 **The problem is the `Command + tab` switcher is an application switcher, not a window switcher!**
 
 I suggest using [DockDoor](https://dockdoor.net/) (`brew install --cask dockdoor`), which brings window previews to the macOS Dock, the way Windows and Linux have had them for years. Hover an app in the Dock to see all of its open windows as live thumbnails, then click one to switch to it. Nothing revolutionary, really!
+
+![Windows Switcher](/assets/img/posts/2026/my-macos-tahoe-setup/windows-switcher.png)
+
 I did a little step further and configured DockDoor to be triggered with `Command + tab` instead of `Option + tab`, so that I completely replace the built-in application switcher with a window switcher.
 
 ## 4. Dock
@@ -102,18 +115,26 @@ I did a little step further and configured DockDoor to be triggered with `Comman
 
 Usually, in Linux/Windows the windows are minimized in the original app icon that is visible in the main bar. The dock can behave in a similar way, just go to the system settings and select:
 
+```text
 - System Settings > Desktop & Dock
   - Check "Minimize windows into application icon".
+```
 
-DockDoor enhances the dock by adding thumbnails for each open window of an application and by adding an active app indicator below the dock icons. Very Redmond style!
+DockDoor enhances the dock by adding thumbnails for each open window of an application and by adding an active app indicator below the dock icons.
+
+![Dock Thumbnails](/assets/img/posts/2026/my-macos-tahoe-setup/dock-thumbnails.png)
+
+Very Redmond style!
 
 ### 4.2 Assign apps to spaces
 
 macOS allows the assignment of an app to a specific space. This is a valuable feature if you usually open a set of apps at a start-up (I think everyone does it) and want them to be opened in the space you want. To select a space for an app:
 
+```text
 - Open the app in the space you use for it
   - right click on the app dock icon
     - select: option > assign to "this Desktop".
+```
 
 I don't think other desktop environments have this feature. It is extremely useful, though.
 
@@ -126,10 +147,9 @@ I don't think other desktop environments have this feature. It is extremely usef
 ### 5.2 Keep the menubar tidy
 
 In this post, I tried to keep out whatever is related to the look and feel because everyone has different tastes. But macOS menubar often has lots of tray icons on the right and, at least for some apps, several menu items on the left. Those two sets may meet in the mid-ish and some icons may be impacted.
-[Ice](https://github.com/jordanbaird/Ice) (`brew install --cask jordanbaird-ice`) doesn't solve this issue but reduces it by hiding the menubar icons that are not always necessary. In my specific setup, I configured:
+[Ice](https://github.com/jordanbaird/Ice) (`brew install --cask jordanbaird-ice`) doesn't solve this issue but reduces it by hiding the menubar icons that are not always necessary. In my specific setup, I configuredonly `whichspace` icons to be always visible.
 
-- `maccy` and `whichspace` icons to be always visible.
-- To automatically hide the other menubar icons after 10 seconds
+![WhichSpace and Ice](/assets/img/posts/2026/my-macos-tahoe-setup/whichspace_ice.png)
 
 ## 6. The terminal is your friend
 
