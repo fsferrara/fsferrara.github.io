@@ -20,18 +20,33 @@ The problem is that many open source tools are highly configurable but are not s
 
 <!-- truncate -->
 
-My dotfiles collection changed radically over the years as the technologies evolved and my needs shifted. What once seemed like an essential tweak often became obsolete. I bet that, like me, there are countless others who have spent hours perfecting configurations that no longer serve a purpose.
+## Community-driven Configuration
 
-...this is not an AI generated post. I need more time to write it properly...
+My dotfiles collection changed radically over the years as the technologies evolved and my needs shifted. What once seemed like an essential tweak often became obsolete.  
+I bet that, like me, there are countless others who have spent hours perfecting configurations that no longer serve a purpose... so, why don't we join forces?
 
-In the meantime:
+Omarchy is a linux distribution. One aspect of it is that it contains an opinionated, community-driven configuration system that aims to provide sensible defaults while still allowing customization.  
+This configuration is also carefully documented in the Omarchy [manual](https://omarchy.org/manual/).
 
-- this is the [configuration release](https://github.com/fsferrara/machines/releases/tag/omarchy-4-inspired)
-- Omarchy [manual](https://omarchy.org/manual/)
+## Porting the Omarchy Configuration to Your System
 
-and this is the result:
+Even if I like linux so much, I am a macOS user because of my job. That's what was stopping me form installing Omarchy on my main machine. But then with coding agents and a couple of prompts, I managed to port the Omarchy configuration to my [macOS system](https://github.com/fsferrara/machines/releases/tag/omarchy-4-inspired).
+And this is the result:
 
 ![Omarchy Quattro Inspired](/assets/img/posts/2026/stop-tinkering-your-dotfiles/omarchy-quattro-inspired.png)
 
+In addition to macOS, I also tested it on WSL/Ubuntu and it worked seamlessly.
+
+## Installation Instructions
+
+The [machine repository](https://github.com/fsferrara/machines/) contains my dotfiles. I don't have an installation script or procedure.
+You could leverage a coding agent to read from the repository and replicate the same configuration on your system.
+
+## Key Takeaways
+
+1. Spend time perfecting your dotfiles only for learning purposes or as "hobby".
+2. Leverage community-driven configurations.
+3. Avoid excessive customization, and try to stick with sensible defaults.
+4. AI agents can write your configuration for you, saving time and effort.
 
 Thank you!
