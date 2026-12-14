@@ -1,0 +1,78 @@
+---
+layout: null
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+_Software Engineer & Technology Lead — Rome, Italy. Personal site, resume, portfolio, and blog._
+
+## Blog posts
+
+{% assign posts = site.posts -%}
+{% assign sorted_posts = posts | sort: "date" | reverse -%}
+{% for post in sorted_posts -%}
+- [{{ post.title }}]({{ post.url | relative_url }})
+{%- endfor %}
+
+## Resume
+
+{% assign experience = site.resume | where_exp: "item", "item.categories contains 'experience'" | sort: "start-date" | reverse -%}
+{% assign education = site.resume | where_exp: "item", "item.categories contains 'education'" | sort: "start-date" | reverse -%}
+
+### Experience
+
+{% for entry in experience -%}
+- [{{ entry.title }} — {{ entry.org }}]({{ entry.url | relative_url }})
+{%- endfor %}
+
+### Education
+
+{% for entry in education -%}
+- [{{ entry.title }} — {{ entry.school }}]({{ entry.url | relative_url }})
+{%- endfor %}
+
+## Work
+
+{% assign projects = site.work | where_exp: "item", "item.categories contains 'projects'" | sort: "date" | reverse -%}
+{% assign certifications = site.work | where_exp: "item", "item.categories contains 'certifications'" | sort: "date" | reverse -%}
+{% assign courses = site.work | where_exp: "item", "item.categories contains 'courses'" | sort: "date" | reverse -%}
+{% assign books = site.work | where_exp: "item", "item.categories contains 'books'" | sort: "date" | reverse -%}
+{% assign talks = site.work | where_exp: "item", "item.categories contains 'talks'" | sort: "date" | reverse -%}
+
+### Projects
+
+{% for entry in projects -%}
+- [{{ entry.title }}]({{ entry.url | relative_url }})
+{%- endfor %}
+
+### Certifications
+
+{% for entry in certifications -%}
+- [{{ entry.title }}]({{ entry.url | relative_url }})
+{%- endfor %}
+
+### Courses
+
+{% for entry in courses -%}
+- [{{ entry.title }}]({{ entry.url | relative_url }})
+{%- endfor %}
+
+### Books
+
+{% for entry in books -%}
+- [{{ entry.title }}]({{ entry.url | relative_url }})
+{%- endfor %}
+
+### Talks
+
+{% for entry in talks -%}
+- [{{ entry.title }}]({{ entry.url | relative_url }})
+{%- endfor %}
+
+## Pages
+
+- [About]({{ "/about/" | relative_url }})
+- [Resume]({{ "/resume/" | relative_url }})
+- [Work]({{ "/work/" | relative_url }})
+- [Contact]({{ "/contact/" | relative_url }})
